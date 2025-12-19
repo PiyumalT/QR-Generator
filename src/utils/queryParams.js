@@ -1,14 +1,12 @@
 // URL compression utilities using LZ-based compression (client-side only)
 
 /**
- * Compress a string using a simple LZ-style compression
- * This is a client-side compression to shorten URLs
+ * Compress a string using base64 encoding
  */
 export const compressString = (str) => {
     if (!str) return '';
 
     try {
-        // Convert to base64 first
         const encoded = btoa(unescape(encodeURIComponent(str)));
         return encoded;
     } catch (e) {
@@ -44,9 +42,27 @@ export const parseQueryParams = () => {
             const compressed = params.get('c');
             const decompressed = decompressString(compressed);
             const parsed = JSON.parse(decompressed);
-            return parsed;
+
+            // Map shortened keys back to full keys
+            if (parsed.d) config.data = parsed.d;
+            if (parsed.t) config.dataType = parsed.t;
+            if (parsed.fg) config.fgColor = `#${parsed.fg}`;
+            if (parsed.bg) config.bgColor = `#${parsed.bg}`;
+            if (parsed.g) config.useGradient = true;
+            if (parsed.fg2) config.gradientColor2 = `#${parsed.fg2}`;
+            if (parsed.gd) config.gradientDirection = parsed.gd;
+            if (parsed.ec) config.errorCorrectionLevel = parsed.ec;
+            if (parsed.ds) config.dotStyle = parsed.ds;
+            if (parsed.cs) config.cornerStyle = parsed.cs;
+            if (parsed.p) config.preset = parsed.p;
+            if (parsed.logo) config.logoImage = parsed.logo; // base64 image
+            if (parsed.logoS) config.logoSize = parsed.logoS;
+            if (parsed.logoP) config.logoPadding = parsed.logoP;
+
+            return config;
         } catch (e) {
             console.error('Error parsing compressed config:', e);
+            // Fall through to try raw params
         }
     }
 
@@ -113,6 +129,19 @@ export const parseQueryParams = () => {
         config.preset = params.get('preset');
     }
 
+    // Logo image (base64)
+    if (params.has('logo')) {
+        config.logoImage = decodeURIComponent(params.get('logo'));
+    }
+
+    if (params.has('logoSize')) {
+        config.logoSize = parseInt(params.get('logoSize'), 10);
+    }
+
+    if (params.has('logoPadding')) {
+        config.logoPadding = parseInt(params.get('logoPadding'), 10);
+    }
+
     // Size
     if (params.has('size')) {
         const size = parseInt(params.get('size'), 10);
@@ -152,6 +181,13 @@ export const generateShareUrl = (config, useCompression = true) => {
             if (config.dotStyle && config.dotStyle !== 'square') minConfig.ds = config.dotStyle;
             if (config.cornerStyle && config.cornerStyle !== 'square') minConfig.cs = config.cornerStyle;
             if (config.preset) minConfig.p = config.preset;
+
+            // Include logo as base64
+            if (config.logoImage) {
+                minConfig.logo = config.logoImage;
+            }
+            if (config.logoSize && config.logoSize !== 20) minConfig.logoS = config.logoSize;
+            if (config.logoPadding && config.logoPadding !== 10) minConfig.logoP = config.logoPadding;
 
             const compressed = compressString(JSON.stringify(minConfig));
             return `${baseUrl}?c=${encodeURIComponent(compressed)}`;
@@ -203,6 +239,19 @@ export const generateShareUrl = (config, useCompression = true) => {
 
     if (config.preset) {
         params.set('preset', config.preset);
+    }
+
+    // Include logo as base64
+    if (config.logoImage) {
+        params.set('logo', encodeURIComponent(config.logoImage));
+    }
+
+    if (config.logoSize && config.logoSize !== 20) {
+        params.set('logoSize', config.logoSize.toString());
+    }
+
+    if (config.logoPadding && config.logoPadding !== 10) {
+        params.set('logoPadding', config.logoPadding.toString());
     }
 
     const queryString = params.toString();

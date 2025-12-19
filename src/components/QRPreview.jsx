@@ -65,6 +65,64 @@ const QRPreview = forwardRef(({
             // Draw QR code
             ctx.drawImage(qrCanvas, 0, 0, size, size);
 
+            // Apply gradient if enabled
+            if (useGradient && gradientColor2) {
+                // Create a temporary canvas to get the QR pattern
+                const tempCanvas = document.createElement('canvas');
+                tempCanvas.width = size;
+                tempCanvas.height = size;
+                const tempCtx = tempCanvas.getContext('2d');
+                tempCtx.drawImage(qrCanvas, 0, 0, size, size);
+
+                // Get image data to preserve QR pattern
+                const imageData = tempCtx.getImageData(0, 0, size, size);
+
+                // Clear main canvas and draw gradient
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Create gradient based on direction
+                let gradient;
+                const dir = gradientDirection || 'to right';
+
+                if (dir === 'to right') {
+                    gradient = ctx.createLinearGradient(0, 0, size, 0);
+                } else if (dir === 'to left') {
+                    gradient = ctx.createLinearGradient(size, 0, 0, 0);
+                } else if (dir === 'to bottom') {
+                    gradient = ctx.createLinearGradient(0, 0, 0, size);
+                } else if (dir === 'to top') {
+                    gradient = ctx.createLinearGradient(0, size, 0, 0);
+                } else if (dir === 'to bottom right') {
+                    gradient = ctx.createLinearGradient(0, 0, size, size);
+                } else if (dir === 'to bottom left') {
+                    gradient = ctx.createLinearGradient(size, 0, 0, size);
+                } else if (dir === 'to top right') {
+                    gradient = ctx.createLinearGradient(0, size, size, 0);
+                } else if (dir === 'to top left') {
+                    gradient = ctx.createLinearGradient(size, size, 0, 0);
+                } else {
+                    gradient = ctx.createLinearGradient(0, 0, size, 0);
+                }
+
+                gradient.addColorStop(0, fgColor || '#000000');
+                gradient.addColorStop(1, gradientColor2);
+
+                // Fill with gradient
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, size, size);
+
+                // Use destination-in to keep only QR pattern
+                ctx.globalCompositeOperation = 'destination-in';
+                ctx.putImageData(imageData, 0, 0);
+                ctx.globalCompositeOperation = 'source-over';
+
+                // Draw background
+                ctx.globalCompositeOperation = 'destination-over';
+                ctx.fillStyle = bgColor || '#FFFFFF';
+                ctx.fillRect(0, 0, size, size);
+                ctx.globalCompositeOperation = 'source-over';
+            }
+
             // Draw logo if provided
             if (logoImage) {
                 const img = new Image();
@@ -91,7 +149,7 @@ const QRPreview = forwardRef(({
                 img.src = logoImage;
             }
         }
-    }, [qrCanvas, logoImage, logoSize, logoPadding, size, bgColor]);
+    }, [qrCanvas, logoImage, logoSize, logoPadding, size, bgColor, useGradient, gradientColor2, gradientDirection, fgColor]);
 
     return (
         <div className="qr-preview-container">
