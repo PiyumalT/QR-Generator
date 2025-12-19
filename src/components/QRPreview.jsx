@@ -1,11 +1,14 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import './QRPreview.css';
 import { generateQRCanvas } from '../utils/qrGenerator';
 
-const QRPreview = ({
+const QRPreview = forwardRef(({
     data,
     fgColor,
     bgColor,
+    useGradient,
+    gradientColor2,
+    gradientDirection,
     errorCorrectionLevel,
     dotStyle,
     cornerStyle,
@@ -13,10 +16,13 @@ const QRPreview = ({
     logoSize,
     logoPadding,
     size = 400
-}) => {
+}, ref) => {
     const canvasRef = useRef(null);
     const [qrCanvas, setQrCanvas] = useState(null);
     const [isGenerating, setIsGenerating] = useState(false);
+
+    // Expose canvas ref to parent
+    useImperativeHandle(ref, () => canvasRef.current);
 
     useEffect(() => {
         const generateQR = async () => {
@@ -133,6 +139,8 @@ const QRPreview = ({
             )}
         </div>
     );
-};
+});
+
+QRPreview.displayName = 'QRPreview';
 
 export default QRPreview;

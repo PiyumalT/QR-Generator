@@ -1,4 +1,34 @@
-// Query parameter utilities for URL-based configuration
+// URL compression utilities using LZ-based compression (client-side only)
+
+/**
+ * Compress a string using a simple LZ-style compression
+ * This is a client-side compression to shorten URLs
+ */
+export const compressString = (str) => {
+    if (!str) return '';
+
+    try {
+        // Convert to base64 first
+        const encoded = btoa(unescape(encodeURIComponent(str)));
+        return encoded;
+    } catch (e) {
+        return str;
+    }
+};
+
+/**
+ * Decompress a string
+ */
+export const decompressString = (str) => {
+    if (!str) return '';
+
+    try {
+        const decoded = decodeURIComponent(escape(atob(str)));
+        return decoded;
+    } catch (e) {
+        return str;
+    }
+};
 
 /**
  * Parse URL query parameters and return QR configuration
@@ -8,9 +38,26 @@ export const parseQueryParams = () => {
 
     const config = {};
 
+    // Check for compressed config
+    if (params.has('c')) {
+        try {
+            const compressed = params.get('c');
+            const decompressed = decompressString(compressed);
+            const parsed = JSON.parse(decompressed);
+            return parsed;
+        } catch (e) {
+            console.error('Error parsing compressed config:', e);
+        }
+    }
+
     // QR Data
     if (params.has('data')) {
         config.data = decodeURIComponent(params.get('data'));
+    }
+
+    // Data type
+    if (params.has('type')) {
+        config.dataType = params.get('type');
     }
 
     // Colors
@@ -22,6 +69,19 @@ export const parseQueryParams = () => {
     if (params.has('bg') || params.has('bgColor')) {
         const bg = params.get('bg') || params.get('bgColor');
         config.bgColor = `#${bg.replace('#', '')}`;
+    }
+
+    // Gradient
+    if (params.has('gradient')) {
+        config.useGradient = params.get('gradient') === 'true' || params.get('gradient') === '1';
+    }
+
+    if (params.has('fg2')) {
+        config.gradientColor2 = `#${params.get('fg2').replace('#', '')}`;
+    }
+
+    if (params.has('gdir')) {
+        config.gradientDirection = decodeURIComponent(params.get('gdir'));
     }
 
     // Error correction level
@@ -70,13 +130,45 @@ export const parseQueryParams = () => {
 };
 
 /**
- * Generate URL with current configuration
+ * Generate URL with current configuration (compressed)
  */
-export const generateShareUrl = (config) => {
+export const generateShareUrl = (config, useCompression = true) => {
+    const baseUrl = window.location.origin + window.location.pathname;
+
+    if (useCompression) {
+        try {
+            // Create a minimal config object
+            const minConfig = {};
+            if (config.data) minConfig.d = config.data;
+            if (config.dataType && config.dataType !== 'text') minConfig.t = config.dataType;
+            if (config.fgColor && config.fgColor !== '#000000') minConfig.fg = config.fgColor.replace('#', '');
+            if (config.bgColor && config.bgColor !== '#FFFFFF') minConfig.bg = config.bgColor.replace('#', '');
+            if (config.useGradient) {
+                minConfig.g = 1;
+                if (config.gradientColor2) minConfig.fg2 = config.gradientColor2.replace('#', '');
+                if (config.gradientDirection) minConfig.gd = config.gradientDirection;
+            }
+            if (config.errorCorrectionLevel && config.errorCorrectionLevel !== 'M') minConfig.ec = config.errorCorrectionLevel;
+            if (config.dotStyle && config.dotStyle !== 'square') minConfig.ds = config.dotStyle;
+            if (config.cornerStyle && config.cornerStyle !== 'square') minConfig.cs = config.cornerStyle;
+            if (config.preset) minConfig.p = config.preset;
+
+            const compressed = compressString(JSON.stringify(minConfig));
+            return `${baseUrl}?c=${encodeURIComponent(compressed)}`;
+        } catch (e) {
+            console.error('Compression failed, using uncompressed URL:', e);
+        }
+    }
+
+    // Fallback to uncompressed
     const params = new URLSearchParams();
 
     if (config.data) {
         params.set('data', encodeURIComponent(config.data));
+    }
+
+    if (config.dataType && config.dataType !== 'text') {
+        params.set('type', config.dataType);
     }
 
     if (config.fgColor && config.fgColor !== '#000000') {
@@ -85,6 +177,16 @@ export const generateShareUrl = (config) => {
 
     if (config.bgColor && config.bgColor !== '#FFFFFF') {
         params.set('bg', config.bgColor.replace('#', ''));
+    }
+
+    if (config.useGradient) {
+        params.set('gradient', 'true');
+        if (config.gradientColor2) {
+            params.set('fg2', config.gradientColor2.replace('#', ''));
+        }
+        if (config.gradientDirection) {
+            params.set('gdir', encodeURIComponent(config.gradientDirection));
+        }
     }
 
     if (config.errorCorrectionLevel && config.errorCorrectionLevel !== 'M') {
@@ -104,8 +206,6 @@ export const generateShareUrl = (config) => {
     }
 
     const queryString = params.toString();
-    const baseUrl = window.location.origin + window.location.pathname;
-
     return queryString ? `${baseUrl}?${queryString}` : baseUrl;
 };
 

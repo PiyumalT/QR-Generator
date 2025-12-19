@@ -7,7 +7,7 @@ import StyleControls from './components/StyleControls';
 import PresetSelector from './components/PresetSelector';
 import ImageUpload from './components/ImageUpload';
 import ExportPanel from './components/ExportPanel';
-import { parseQueryParams } from './utils/queryParams';
+import { parseQueryParams, generateShareUrl, generateEmbedCode } from './utils/queryParams';
 import { getPreset } from './utils/presets';
 
 function App() {
@@ -16,8 +16,12 @@ function App() {
 
   // QR Configuration State
   const [qrData, setQrData] = useState('');
+  const [dataType, setDataType] = useState('text');
   const [fgColor, setFgColor] = useState('#000000');
   const [bgColor, setBgColor] = useState('#FFFFFF');
+  const [useGradient, setUseGradient] = useState(false);
+  const [gradientColor2, setGradientColor2] = useState('#ec4899');
+  const [gradientDirection, setGradientDirection] = useState('to right');
   const [errorCorrectionLevel, setErrorCorrectionLevel] = useState('M');
   const [dotStyle, setDotStyle] = useState('square');
   const [cornerStyle, setCornerStyle] = useState('square');
@@ -30,8 +34,12 @@ function App() {
     const params = parseQueryParams();
 
     if (params.data) setQrData(params.data);
+    if (params.dataType) setDataType(params.dataType);
     if (params.fgColor) setFgColor(params.fgColor);
     if (params.bgColor) setBgColor(params.bgColor);
+    if (params.useGradient) setUseGradient(params.useGradient);
+    if (params.gradientColor2) setGradientColor2(params.gradientColor2);
+    if (params.gradientDirection) setGradientDirection(params.gradientDirection);
     if (params.errorCorrectionLevel) setErrorCorrectionLevel(params.errorCorrectionLevel);
     if (params.dotStyle) setDotStyle(params.dotStyle);
     if (params.cornerStyle) setCornerStyle(params.cornerStyle);
@@ -51,13 +59,55 @@ function App() {
       setDotStyle(preset.config.dotStyle);
       setCornerStyle(preset.config.cornerStyle);
       setErrorCorrectionLevel(preset.config.errorCorrectionLevel);
+
+      // Check if preset has gradient
+      if (preset.config.gradient) {
+        setUseGradient(true);
+        if (preset.config.gradient.colorStops && preset.config.gradient.colorStops.length > 1) {
+          setGradientColor2(preset.config.gradient.colorStops[1]);
+        }
+      }
     }
+  };
+
+  const handleGenerateShareUrl = () => {
+    return generateShareUrl({
+      data: qrData,
+      dataType,
+      fgColor,
+      bgColor,
+      useGradient,
+      gradientColor2,
+      gradientDirection,
+      errorCorrectionLevel,
+      dotStyle,
+      cornerStyle
+    });
+  };
+
+  const handleGenerateEmbedCode = () => {
+    return generateEmbedCode({
+      data: qrData,
+      dataType,
+      fgColor,
+      bgColor,
+      useGradient,
+      gradientColor2,
+      gradientDirection,
+      errorCorrectionLevel,
+      dotStyle,
+      cornerStyle
+    });
   };
 
   const config = {
     data: qrData,
+    dataType,
     fgColor,
     bgColor,
+    useGradient,
+    gradientColor2,
+    gradientDirection,
     errorCorrectionLevel,
     dotStyle,
     cornerStyle
@@ -70,6 +120,9 @@ function App() {
           data={qrData}
           fgColor={fgColor}
           bgColor={bgColor}
+          useGradient={useGradient}
+          gradientColor2={gradientColor2}
+          gradientDirection={gradientDirection}
           errorCorrectionLevel={errorCorrectionLevel}
           dotStyle={dotStyle}
           cornerStyle={cornerStyle}
@@ -111,7 +164,12 @@ function App() {
             <aside className="controls-panel">
               <div className="panel-section">
                 <h2 className="section-title">Data</h2>
-                <DataInput value={qrData} onChange={setQrData} />
+                <DataInput
+                  value={qrData}
+                  onChange={setQrData}
+                  dataType={dataType}
+                  onDataTypeChange={setDataType}
+                />
               </div>
 
               <div className="panel-section">
@@ -122,10 +180,27 @@ function App() {
               <div className="panel-section">
                 <h2 className="section-title">Colors</h2>
                 <div className="color-controls">
+                  <div className="gradient-toggle">
+                    <label className="toggle-label">
+                      <input
+                        type="checkbox"
+                        checked={useGradient}
+                        onChange={(e) => setUseGradient(e.target.checked)}
+                        className="toggle-checkbox"
+                      />
+                      <span>Use Gradient</span>
+                    </label>
+                  </div>
+
                   <ColorPicker
                     label="Foreground Color"
                     value={fgColor}
                     onChange={setFgColor}
+                    enableGradient={useGradient}
+                    gradientColor2={gradientColor2}
+                    onGradientColor2Change={setGradientColor2}
+                    gradientDirection={gradientDirection}
+                    onGradientDirectionChange={setGradientDirection}
                   />
                   <ColorPicker
                     label="Background Color"
@@ -168,6 +243,9 @@ function App() {
                   data={qrData}
                   fgColor={fgColor}
                   bgColor={bgColor}
+                  useGradient={useGradient}
+                  gradientColor2={gradientColor2}
+                  gradientDirection={gradientDirection}
                   errorCorrectionLevel={errorCorrectionLevel}
                   dotStyle={dotStyle}
                   cornerStyle={cornerStyle}
@@ -177,7 +255,12 @@ function App() {
                 />
               </div>
 
-              <ExportPanel canvasRef={canvasRef} config={config} />
+              <ExportPanel
+                canvasRef={canvasRef}
+                config={config}
+                onGenerateShareUrl={handleGenerateShareUrl}
+                onGenerateEmbedCode={handleGenerateEmbedCode}
+              />
             </div>
           </div>
         </div>

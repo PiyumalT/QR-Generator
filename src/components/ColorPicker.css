@@ -71,14 +71,92 @@
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
 }
 
-/* Special handling for white color preset */
 .color-preset[style*="#FFFFFF"],
 .color-preset[style*="#ffffff"] {
     border-color: var(--color-border-light);
 }
 
+.gradient-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-sm);
+}
+
+.gradient-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gradient-label {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.gradient-direction-selector {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.direction-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-xs);
+}
+
+.direction-btn {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.direction-btn:hover {
+    background: var(--color-surface-elevated);
+    border-color: var(--color-border-light);
+    transform: scale(1.05);
+}
+
+.direction-btn.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+    box-shadow: var(--shadow-md);
+}
+
+.gradient-preview {
+    height: 60px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-md);
+}
+
 @media (max-width: 768px) {
     .color-presets {
         grid-template-columns: repeat(6, 1fr);
+    }
+
+    .direction-grid {
+        grid-template-columns: repeat(4, 1fr);
     }
 }
