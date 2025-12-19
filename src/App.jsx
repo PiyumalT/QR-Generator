@@ -182,35 +182,15 @@ function App() {
                 />
               </div>
 
-              <div className="panel-section">
-                <h2 className="section-title">Quick Presets</h2>
-                <PresetSelector onPresetSelect={handlePresetSelect} />
-              </div>
 
               <div className="panel-section">
                 <h2 className="section-title">Colors</h2>
                 <div className="color-controls">
-                  <div className="gradient-toggle">
-                    <label className="toggle-label">
-                      <input
-                        type="checkbox"
-                        checked={useGradient}
-                        onChange={(e) => setUseGradient(e.target.checked)}
-                        className="toggle-checkbox"
-                      />
-                      <span>Use Gradient</span>
-                    </label>
-                  </div>
 
                   <ColorPicker
                     label="Foreground Color"
                     value={fgColor}
                     onChange={setFgColor}
-                    enableGradient={useGradient}
-                    gradientColor2={gradientColor2}
-                    onGradientColor2Change={setGradientColor2}
-                    gradientDirection={gradientDirection}
-                    onGradientDirectionChange={setGradientDirection}
                   />
                   <ColorPicker
                     label="Background Color"
