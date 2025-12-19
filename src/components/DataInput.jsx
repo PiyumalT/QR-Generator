@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { MdTextFields, MdLink, MdEmail, MdPhone, MdSms, MdInfo } from 'react-icons/md';
 import './DataInput.css';
 import { validateQRData } from '../utils/qrGenerator';
 
@@ -38,7 +39,6 @@ const DataInput = ({ value, onChange, dataType, onDataTypeChange }) => {
             case 'sms':
                 return `sms:${inputValue}`;
             case 'url':
-                // Add https:// if not present and looks like URL
                 if (!inputValue.startsWith('http://') && !inputValue.startsWith('https://')) {
                     if (inputValue.includes('.') || inputValue.startsWith('www.')) {
                         return `https://${inputValue}`;
@@ -55,35 +55,43 @@ const DataInput = ({ value, onChange, dataType, onDataTypeChange }) => {
         const inputValue = e.target.value;
         setRawValue(inputValue);
 
-        // Apply prefix based on data type
         const finalValue = applyPrefix(inputValue, dataType);
         onChange(finalValue);
     };
 
     const handleTypeChange = (type) => {
         onDataTypeChange(type);
-        // Immediately re-apply the value with new type
         const finalValue = applyPrefix(rawValue, type);
         onChange(finalValue);
     };
 
     const dataTypes = [
-        { value: 'text', label: 'Text', icon: '📝' },
-        { value: 'url', label: 'URL', icon: '🔗' },
-        { value: 'email', label: 'Email', icon: '📧' },
-        { value: 'phone', label: 'Phone', icon: '📱' },
-        { value: 'sms', label: 'SMS', icon: '💬' }
+        { value: 'text', label: 'Text', icon: <MdTextFields />, color: '#64748b' },
+        { value: 'url', label: 'URL', icon: <MdLink />, color: '#3b82f6' },
+        { value: 'email', label: 'Email', icon: <MdEmail />, color: '#8b5cf6' },
+        { value: 'phone', label: 'Phone', icon: <MdPhone />, color: '#10b981' },
+        { value: 'sms', label: 'SMS', icon: <MdSms />, color: '#f59e0b' }
     ];
+
+    const getPlaceholder = () => {
+        switch (dataType) {
+            case 'email': return 'Enter email address...';
+            case 'phone': return 'Enter phone number...';
+            case 'sms': return 'Enter phone number for SMS...';
+            case 'url': return 'Enter website URL...';
+            default: return 'Enter any text or data...';
+        }
+    };
 
     return (
         <div className="data-input-container">
             <div className="input-header">
-                <label className="label" htmlFor="qr-data">
-                    QR Code Data
-                </label>
-                <span className={`char-count ${charCount > 3000 ? 'warning' : ''}`}>
-                    {charCount} / 4000
-                </span>
+                <div className="header-left">
+                    <label className="input-label">QR Code Data</label>
+                    <span className={`char-count ${charCount > 3000 ? 'warning' : ''}`}>
+                        {charCount} / 4000
+                    </span>
+                </div>
             </div>
 
             {/* Data Type Selector */}
@@ -91,45 +99,43 @@ const DataInput = ({ value, onChange, dataType, onDataTypeChange }) => {
                 {dataTypes.map((type) => (
                     <button
                         key={type.value}
-                        className={`data-type-btn ${dataType === type.value ? 'active' : ''}`}
+                        className={`data-type-card ${dataType === type.value ? 'active' : ''}`}
                         onClick={() => handleTypeChange(type.value)}
-                        title={type.label}
+                        style={{
+                            '--type-color': type.color
+                        }}
                     >
-                        <span className="type-icon">{type.icon}</span>
-                        <span className="type-label">{type.label}</span>
+                        <div className="card-icon-wrapper">
+                            {type.icon}
+                        </div>
+                        <span className="card-label">{type.label}</span>
                     </button>
                 ))}
             </div>
 
-            <textarea
-                id="qr-data"
-                className={`textarea ${!validation.valid ? 'error' : ''}`}
-                placeholder={
-                    dataType === 'email' ? 'Enter email address...' :
-                        dataType === 'phone' ? 'Enter phone number...' :
-                            dataType === 'sms' ? 'Enter phone number...' :
-                                dataType === 'url' ? 'Enter website URL...' :
-                                    'Enter text or any data...'
-                }
-                value={rawValue}
-                onChange={handleChange}
-                rows={4}
-            />
+            <div className="textarea-wrapper">
+                <textarea
+                    className={`data-textarea ${!validation.valid ? 'error' : ''}`}
+                    placeholder={getPlaceholder()}
+                    value={rawValue}
+                    onChange={handleChange}
+                    rows={4}
+                />
+            </div>
 
             {!validation.valid && (
                 <div className="validation-error">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="12" r="10" />
-                        <line x1="12" y1="8" x2="12" y2="12" />
-                        <line x1="12" y1="16" x2="12.01" y2="16" />
-                    </svg>
+                    <MdInfo size={16} />
                     <span>{validation.error}</span>
                 </div>
             )}
 
             {dataType !== 'text' && rawValue && (
                 <div className="data-preview">
-                    <span className="preview-label">QR will encode:</span>
+                    <div className="preview-header">
+                        <MdInfo size={14} />
+                        <span className="preview-label">QR will encode:</span>
+                    </div>
                     <code className="preview-value">{value}</code>
                 </div>
             )}
