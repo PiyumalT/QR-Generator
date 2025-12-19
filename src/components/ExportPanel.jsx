@@ -6,6 +6,8 @@ const ExportPanel = ({ canvasRef, config, onGenerateShareUrl, onGenerateEmbedCod
     const [resolution, setResolution] = useState(1024);
     const [showCopyFeedback, setShowCopyFeedback] = useState(false);
     const [exportFormat, setExportFormat] = useState('png');
+    const [showPrivacyWarning, setShowPrivacyWarning] = useState(false);
+    const [pendingCopyAction, setPendingCopyAction] = useState(null);
 
     const handleExportImage = () => {
         const canvas = canvasRef.current;
@@ -75,23 +77,49 @@ const ExportPanel = ({ canvasRef, config, onGenerateShareUrl, onGenerateEmbedCod
     };
 
     const handleCopyShareUrl = async () => {
-        const url = onGenerateShareUrl();
-        const success = await copyToClipboard(url);
-
-        if (success) {
-            setShowCopyFeedback(true);
-            setTimeout(() => setShowCopyFeedback(false), 2000);
+        // Check if logo is uploaded
+        if (config.logoImage) {
+            setShowPrivacyWarning(true);
+            setPendingCopyAction('share');
+            return;
         }
+
+        await executeCopy('share');
     };
 
     const handleCopyEmbedCode = async () => {
-        const embedCode = onGenerateEmbedCode();
-        const success = await copyToClipboard(embedCode);
+        // Check if logo is uploaded
+        if (config.logoImage) {
+            setShowPrivacyWarning(true);
+            setPendingCopyAction('embed');
+            return;
+        }
+
+        await executeCopy('embed');
+    };
+
+    const executeCopy = async (type) => {
+        const text = type === 'share' ? onGenerateShareUrl() : onGenerateEmbedCode();
+        const success = await copyToClipboard(text);
 
         if (success) {
             setShowCopyFeedback(true);
             setTimeout(() => setShowCopyFeedback(false), 2000);
         }
+
+        setShowPrivacyWarning(false);
+        setPendingCopyAction(null);
+    };
+
+    const handleCopyAnyway = () => {
+        if (pendingCopyAction) {
+            executeCopy(pendingCopyAction);
+        }
+    };
+
+    const handleCancelCopy = () => {
+        setShowPrivacyWarning(false);
+        setPendingCopyAction(null);
     };
 
     return (
@@ -173,6 +201,30 @@ const ExportPanel = ({ canvasRef, config, onGenerateShareUrl, onGenerateEmbedCod
                             <polyline points="20 6 9 17 4 12" />
                         </svg>
                         <span>Copied to clipboard!</span>
+                    </div>
+                )}
+
+                {showPrivacyWarning && (
+                    <div className="privacy-warning" onClick={handleCancelCopy}>
+                        <div className="privacy-warning-content" onClick={(e) => e.stopPropagation()}>
+                            <div className="warning-header">
+                                <div className="warning-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                        <line x1="12" y1="9" x2="12" y2="13" />
+                                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                                    </svg>
+                                </div>
+                                <h4>Privacy Notice</h4>
+                            </div>
+                            <div className="warning-body">
+                                <p>We don't save data to protect your privacy. Uploaded images (logo) won't be included in the share link.</p>
+                            </div>
+                            <div className="warning-actions">
+                                <button className="btn btn-secondary" onClick={handleCancelCopy}>Cancel</button>
+                                <button className="btn btn-primary" onClick={handleCopyAnyway}>Copy Anyway</button>
+                            </div>
+                        </div>
                     </div>
                 )}
             </div>

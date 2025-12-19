@@ -43,9 +43,7 @@ function App() {
     if (params.errorCorrectionLevel) setErrorCorrectionLevel(params.errorCorrectionLevel);
     if (params.dotStyle) setDotStyle(params.dotStyle);
     if (params.cornerStyle) setCornerStyle(params.cornerStyle);
-    if (params.logoImage) setLogoImage(params.logoImage);
-    if (params.logoSize) setLogoSize(params.logoSize);
-    if (params.logoPadding) setLogoPadding(params.logoPadding);
+    // Logo images removed for privacy - not loaded from URL
     if (params.embedMode) setEmbedMode(params.embedMode);
 
     // Apply preset if specified
@@ -252,6 +250,7 @@ function App() {
               <div className="panel-section">
                 <h2 className="section-title">Preview</h2>
                 <QRPreview
+                  ref={canvasRef}
                   data={qrData}
                   fgColor={fgColor}
                   bgColor={bgColor}

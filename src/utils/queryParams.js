@@ -30,6 +30,7 @@ export const decompressString = (str) => {
 
 /**
  * Parse URL query parameters and return QR configuration
+ * Note: Logo images are NOT included in URLs for privacy
  */
 export const parseQueryParams = () => {
     const params = new URLSearchParams(window.location.search);
@@ -55,9 +56,7 @@ export const parseQueryParams = () => {
             if (parsed.ds) config.dotStyle = parsed.ds;
             if (parsed.cs) config.cornerStyle = parsed.cs;
             if (parsed.p) config.preset = parsed.p;
-            if (parsed.logo) config.logoImage = parsed.logo; // base64 image
-            if (parsed.logoS) config.logoSize = parsed.logoS;
-            if (parsed.logoP) config.logoPadding = parsed.logoP;
+            // Logo images removed for privacy
 
             return config;
         } catch (e) {
@@ -129,19 +128,6 @@ export const parseQueryParams = () => {
         config.preset = params.get('preset');
     }
 
-    // Logo image (base64)
-    if (params.has('logo')) {
-        config.logoImage = decodeURIComponent(params.get('logo'));
-    }
-
-    if (params.has('logoSize')) {
-        config.logoSize = parseInt(params.get('logoSize'), 10);
-    }
-
-    if (params.has('logoPadding')) {
-        config.logoPadding = parseInt(params.get('logoPadding'), 10);
-    }
-
     // Size
     if (params.has('size')) {
         const size = parseInt(params.get('size'), 10);
@@ -160,13 +146,14 @@ export const parseQueryParams = () => {
 
 /**
  * Generate URL with current configuration (compressed)
+ * Note: Logo images are NOT included for privacy
  */
 export const generateShareUrl = (config, useCompression = true) => {
     const baseUrl = window.location.origin + window.location.pathname;
 
     if (useCompression) {
         try {
-            // Create a minimal config object
+            // Create a minimal config object (NO LOGO for privacy)
             const minConfig = {};
             if (config.data) minConfig.d = config.data;
             if (config.dataType && config.dataType !== 'text') minConfig.t = config.dataType;
@@ -182,12 +169,7 @@ export const generateShareUrl = (config, useCompression = true) => {
             if (config.cornerStyle && config.cornerStyle !== 'square') minConfig.cs = config.cornerStyle;
             if (config.preset) minConfig.p = config.preset;
 
-            // Include logo as base64
-            if (config.logoImage) {
-                minConfig.logo = config.logoImage;
-            }
-            if (config.logoSize && config.logoSize !== 20) minConfig.logoS = config.logoSize;
-            if (config.logoPadding && config.logoPadding !== 10) minConfig.logoP = config.logoPadding;
+            // Logo images NOT included for privacy
 
             const compressed = compressString(JSON.stringify(minConfig));
             return `${baseUrl}?c=${encodeURIComponent(compressed)}`;
@@ -196,7 +178,7 @@ export const generateShareUrl = (config, useCompression = true) => {
         }
     }
 
-    // Fallback to uncompressed
+    // Fallback to uncompressed (NO LOGO for privacy)
     const params = new URLSearchParams();
 
     if (config.data) {
@@ -241,18 +223,7 @@ export const generateShareUrl = (config, useCompression = true) => {
         params.set('preset', config.preset);
     }
 
-    // Include logo as base64
-    if (config.logoImage) {
-        params.set('logo', encodeURIComponent(config.logoImage));
-    }
-
-    if (config.logoSize && config.logoSize !== 20) {
-        params.set('logoSize', config.logoSize.toString());
-    }
-
-    if (config.logoPadding && config.logoPadding !== 10) {
-        params.set('logoPadding', config.logoPadding.toString());
-    }
+    // Logo images NOT included for privacy
 
     const queryString = params.toString();
     return queryString ? `${baseUrl}?${queryString}` : baseUrl;
@@ -260,6 +231,7 @@ export const generateShareUrl = (config, useCompression = true) => {
 
 /**
  * Generate embed code for iframe
+ * Note: Logo images are NOT included for privacy
  */
 export const generateEmbedCode = (config, width = 400, height = 400) => {
     const url = generateShareUrl({ ...config, embed: true });
