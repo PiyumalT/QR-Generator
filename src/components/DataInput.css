@@ -99,7 +99,7 @@
 .preview-value {
     font-family: 'Courier New', monospace;
     font-size: var(--font-size-sm);
-    color: var(--color-primary);
+    color: var(--color-text-secondary);
     background: var(--color-bg-secondary);
     padding: var(--spacing-sm);
     border-radius: var(--radius-sm);
