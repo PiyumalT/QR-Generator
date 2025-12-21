@@ -1,9 +1,4 @@
-.preset-selector-container {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
-}
-
+/* PresetSelector - Keep only unique custom styles */
 .presets-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -27,7 +22,7 @@
     background: var(--color-surface-elevated);
     border-color: var(--color-primary);
     transform: translateY(-4px);
-    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    box-shadow: var(--shadow-lg);
 }
 
 .preset-preview {

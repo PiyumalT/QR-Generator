@@ -87,7 +87,7 @@ const DataInput = ({ value, onChange, dataType, onDataTypeChange }) => {
         <div className="data-input-container">
             <div className="input-header">
                 <div className="header-left">
-                    <label className="input-label">QR Code Data</label>
+                    <label className="input-label">QR Code Data </label>
                     <span className={`char-count ${charCount > 3000 ? 'warning' : ''}`}>
                         {charCount} / 4000
                     </span>
@@ -115,7 +115,7 @@ const DataInput = ({ value, onChange, dataType, onDataTypeChange }) => {
 
             <div className="textarea-wrapper">
                 <textarea
-                    className={`data-textarea ${!validation.valid ? 'error' : ''}`}
+                    className={`data-textarea mt-3 p-2 w-full ${!validation.valid ? 'error' : ''}`}
                     placeholder={getPlaceholder()}
                     value={rawValue}
                     onChange={handleChange}

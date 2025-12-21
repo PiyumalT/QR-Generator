@@ -151,16 +151,11 @@ function App() {
           <div className="header-content">
             <div className="logo-section">
               <div className="logo-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="3" y="3" width="7" height="7" rx="1" />
-                  <rect x="14" y="3" width="7" height="7" rx="1" />
-                  <rect x="3" y="14" width="7" height="7" rx="1" />
-                  <rect x="14" y="14" width="7" height="7" rx="1" />
-                </svg>
+                <img src="/logo_QR_GENIUS_2.png" alt="QR Genius Logo" />
               </div>
-              <div>
-                <h1>QR Code Generator</h1>
-                <p className="tagline">Create custom QR codes instantly</p>
+              <div className="ms-3 d-flex flex-column">
+                <h1>QR GENIUS</h1>
+                <p className="tagline">Create stunning QR codes instantly • 100% Free • No signup required</p>
               </div>
             </div>
           </div>
@@ -169,81 +164,89 @@ function App() {
 
       <main className="app-main">
         <div className="container">
-          <div className="app-layout">
+          <div className="row g-4">
             {/* Left Panel - Controls */}
-            <aside className="controls-panel">
-              <div className="panel-section">
-                <h2 className="section-title">Data</h2>
-                <DataInput
-                  value={qrData}
-                  onChange={setQrData}
-                  dataType={dataType}
-                  onDataTypeChange={setDataType}
-                />
-              </div>
-
-
-              <div className="panel-section">
-                <h2 className="section-title">Colors</h2>
-                <div className="color-controls">
-
-                  <ColorPicker
-                    label="Foreground Color"
-                    value={fgColor}
-                    onChange={setFgColor}
-                  />
-                  <ColorPicker
-                    label="Background Color"
-                    value={bgColor}
-                    onChange={setBgColor}
+            <aside className="col-lg-4 controls-panel">
+              <div className="card panel-section">
+                <div className="card-body">
+                  <h2 className="section-title">Data</h2>
+                  <DataInput
+                    value={qrData}
+                    onChange={setQrData}
+                    dataType={dataType}
+                    onDataTypeChange={setDataType}
                   />
                 </div>
               </div>
 
-              <div className="panel-section">
-                <h2 className="section-title">Style</h2>
-                <StyleControls
-                  dotStyle={dotStyle}
-                  onDotStyleChange={setDotStyle}
-                  cornerStyle={cornerStyle}
-                  onCornerStyleChange={setCornerStyle}
-                  errorCorrectionLevel={errorCorrectionLevel}
-                  onErrorCorrectionChange={setErrorCorrectionLevel}
-                />
+              <div className="card panel-section">
+                <div className="card-body">
+                  <h2 className="section-title">Colors</h2>
+                  <div className="color-controls">
+                    <ColorPicker
+                      label="Foreground Color"
+                      value={fgColor}
+                      onChange={setFgColor}
+                    />
+                    <ColorPicker
+                      label="Background Color"
+                      value={bgColor}
+                      onChange={setBgColor}
+                    />
+                  </div>
+                </div>
               </div>
 
-              <div className="panel-section">
-                <h2 className="section-title">Logo</h2>
-                <ImageUpload
-                  logoImage={logoImage}
-                  onLogoChange={setLogoImage}
-                  logoSize={logoSize}
-                  onLogoSizeChange={setLogoSize}
-                  logoPadding={logoPadding}
-                  onLogoPaddingChange={setLogoPadding}
-                />
+              <div className="card panel-section">
+                <div className="card-body">
+                  <h2 className="section-title">Style</h2>
+                  <StyleControls
+                    dotStyle={dotStyle}
+                    onDotStyleChange={setDotStyle}
+                    cornerStyle={cornerStyle}
+                    onCornerStyleChange={setCornerStyle}
+                    errorCorrectionLevel={errorCorrectionLevel}
+                    onErrorCorrectionChange={setErrorCorrectionLevel}
+                  />
+                </div>
+              </div>
+
+              <div className="card panel-section">
+                <div className="card-body">
+                  <h2 className="section-title">Logo</h2>
+                  <ImageUpload
+                    logoImage={logoImage}
+                    onLogoChange={setLogoImage}
+                    logoSize={logoSize}
+                    onLogoSizeChange={setLogoSize}
+                    logoPadding={logoPadding}
+                    onLogoPaddingChange={setLogoPadding}
+                  />
+                </div>
               </div>
             </aside>
 
             {/* Right Panel - Preview & Export */}
-            <div className="preview-panel">
-              <div className="panel-section">
-                <h2 className="section-title">Preview</h2>
-                <QRPreview
-                  ref={canvasRef}
-                  data={qrData}
-                  fgColor={fgColor}
-                  bgColor={bgColor}
-                  useGradient={useGradient}
-                  gradientColor2={gradientColor2}
-                  gradientDirection={gradientDirection}
-                  errorCorrectionLevel={errorCorrectionLevel}
-                  dotStyle={dotStyle}
-                  cornerStyle={cornerStyle}
-                  logoImage={logoImage}
-                  logoSize={logoSize}
-                  logoPadding={logoPadding}
-                />
+            <div className="col-lg-8 preview-panel">
+              <div className="card panel-section">
+                <div className="card-body">
+                  <h2 className="section-title">Preview</h2>
+                  <QRPreview
+                    ref={canvasRef}
+                    data={qrData}
+                    fgColor={fgColor}
+                    bgColor={bgColor}
+                    useGradient={useGradient}
+                    gradientColor2={gradientColor2}
+                    gradientDirection={gradientDirection}
+                    errorCorrectionLevel={errorCorrectionLevel}
+                    dotStyle={dotStyle}
+                    cornerStyle={cornerStyle}
+                    logoImage={logoImage}
+                    logoSize={logoSize}
+                    logoPadding={logoPadding}
+                  />
+                </div>
               </div>
 
               <ExportPanel

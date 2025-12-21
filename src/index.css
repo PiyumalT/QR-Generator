@@ -88,65 +88,26 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ===== COMMON COMPONENTS ===== */
-.label {
-  display: block;
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  margin-bottom: var(--spacing-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.input,
-.textarea {
-  width: 100%;
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  color: var(--color-text-primary);
-  font-size: var(--font-size-base);
-  transition: var(--transition-base);
-  font-family: inherit;
-}
-
-.input:focus,
-.textarea:focus {
-  outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-light);
-}
-
-.textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-
+/* ===== BOOTSTRAP THEME OVERRIDES ===== */
+/* Integrate our CSS variables with Bootstrap */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-sm) var(--spacing-lg);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  border: none;
   border-radius: var(--radius-md);
-  cursor: pointer;
+  font-weight: 600;
   transition: var(--transition-base);
-  font-family: inherit;
-  white-space: nowrap;
+  gap: var(--spacing-sm);
 }
 
 .btn-primary {
   background: var(--gradient-primary);
+  border-color: var(--color-primary);
   color: white;
   box-shadow: var(--shadow-md);
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
 }
@@ -158,12 +119,68 @@ body {
 .btn-secondary {
   background: var(--color-surface);
   color: var(--color-text-primary);
-  border: 1px solid var(--color-border);
+  border-color: var(--color-border);
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover,
+.btn-secondary:focus {
   background: var(--color-surface-elevated);
   border-color: var(--color-border-light);
+  color: var(--color-text-primary);
+}
+
+.form-control,
+.form-select,
+input.form-control,
+textarea.form-control {
+  background-color: var(--color-surface) !important;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary) !important;
+  transition: var(--transition-base);
+}
+
+.form-control::placeholder,
+input.form-control::placeholder,
+textarea.form-control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus,
+input.form-control:focus,
+textarea.form-control:focus {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+  color: var(--color-text-primary) !important;
+}
+
+.form-control:disabled,
+.form-control:read-only {
+  background-color: var(--color-bg-secondary) !important;
+  opacity: 0.6;
+}
+
+.form-label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-xs);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  color: var(--color-text-primary);
+}
+
+.card-body {
+  padding: var(--spacing-xl);
 }
 
 .section-title {

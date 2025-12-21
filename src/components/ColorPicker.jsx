@@ -168,15 +168,17 @@ const ColorPicker = ({ label, value, onChange }) => {
 
     return (
         <div className="color-picker-container">
-            <div className="color-picker-header">
-                <label className="color-label">
+            <div className="d-flex justify-content-between align-items-center mb-3">
+                <label className="form-label mb-0">
+                    {/* <MdColorLens className="me-2" /> */}
                     {label}
                 </label>
-                <div className="format-selector-mini">
+                <div className="btn-group btn-group-sm" role="group">
                     {formats.map((format) => (
                         <button
                             key={format.value}
-                            className={`format-btn-mini ${colorFormat === format.value ? 'active' : ''}`}
+                            type="button"
+                            className={`btn ${colorFormat === format.value ? 'btn-primary' : 'btn-outline-secondary'}`}
                             onClick={() => {
                                 setColorFormat(format.value);
                                 setInputValue('');
@@ -188,7 +190,7 @@ const ColorPicker = ({ label, value, onChange }) => {
                 </div>
             </div>
 
-            <div className="color-input-group">
+            <div className="d-flex gap-2 align-items-center mb-3">
                 <div className="color-preview" style={{ backgroundColor: value }}>
                     <input
                         type="color"
@@ -201,7 +203,7 @@ const ColorPicker = ({ label, value, onChange }) => {
 
                 <input
                     type="text"
-                    className="color-text-input"
+                    className="form-control form-control-sm color-text-input"
                     value={inputValue || getDisplayValue()}
                     onChange={handleInputChange}
                     onFocus={() => setInputValue(getDisplayValue())}

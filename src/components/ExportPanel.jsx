@@ -115,98 +115,101 @@ const ExportPanel = ({ canvasRef, config, onGenerateShareUrl, onGenerateEmbedCod
     };
 
     return (
-        <div className="export-panel-container">
-            <h3>Export & Share</h3>
+        <div className="card panel-section">
+            <div className="card-body">
+                <h3 className="section-title">Export & Share</h3>
 
-            <div className="export-section">
-                <label className="label">Export Format</label>
+                <div className="export-section mb-4">
+                    <label className="form-label">Export Format</label>
 
-                <div className="format-selector">
-                    {['png', 'jpg', 'svg'].map((format) => (
-                        <button
-                            key={format}
-                            className={`format-btn ${exportFormat === format ? 'active' : ''}`}
-                            onClick={() => setExportFormat(format)}
-                        >
-                            {format.toUpperCase()}
+                    <div className="btn-group w-100 format-selector" role="group">
+                        {['png', 'jpg', 'svg'].map((format) => (
+                            <button
+                                key={format}
+                                type="button"
+                                className={`btn ${exportFormat === format ? 'btn-primary' : 'btn-outline-secondary'} format-btn`}
+                                onClick={() => setExportFormat(format)}
+                            >
+                                {format.toUpperCase()}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="export-buttons mt-3">
+                        <button className="btn btn-primary w-100" onClick={handleExportImage}>
+                            <MdFileDownload size={20} />
+                            Download {exportFormat.toUpperCase()}
                         </button>
-                    ))}
-                </div>
 
-                <div className="export-buttons">
-                    <button className="btn btn-primary" onClick={handleExportImage}>
-                        <MdFileDownload size={20} />
-                        Download {exportFormat.toUpperCase()}
-                    </button>
-
-                    <div className="resolution-control">
-                        <label className="label" htmlFor="resolution">
-                            Resolution: {resolution}px
-                        </label>
-                        <input
-                            id="resolution"
-                            type="range"
-                            min="256"
-                            max="2048"
-                            step="256"
-                            value={resolution}
-                            onChange={(e) => setResolution(parseInt(e.target.value))}
-                            className="slider"
-                        />
-                        <div className="resolution-labels">
-                            <span>256px</span>
-                            <span>512px</span>
-                            <span>1024px</span>
-                            <span>2048px</span>
+                        <div className="resolution-control mt-3">
+                            <label className="form-label" htmlFor="resolution">
+                                Resolution: {resolution}px
+                            </label>
+                            <input
+                                id="resolution"
+                                type="range"
+                                min="256"
+                                max="2048"
+                                step="256"
+                                value={resolution}
+                                onChange={(e) => setResolution(parseInt(e.target.value))}
+                                className="form-range slider"
+                            />
+                            <div className="resolution-labels d-flex justify-content-between">
+                                <span>256px</span>
+                                <span>512px</span>
+                                <span>1024px</span>
+                                <span>2048px</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div className="export-section">
-                <label className="label">Share & Embed</label>
-                <div className="share-buttons">
-                    <button className="btn btn-secondary" onClick={handleCopyShareUrl}>
-                        <MdLink size={20} />
-                        Copy Share URL
-                    </button>
+                <div className="export-section">
+                    <label className="form-label">Share & Embed</label>
+                    <div className="share-buttons d-grid gap-2">
+                        <button className="btn btn-secondary" onClick={handleCopyShareUrl}>
+                            <MdLink size={20} />
+                            Copy Share URL
+                        </button>
 
-                    <button className="btn btn-secondary" onClick={handleCopyEmbedCode}>
-                        <MdCode size={20} />
-                        Copy Embed Code
-                    </button>
-                </div>
-
-                {showCopyFeedback && (
-                    <div className="copy-feedback">
-                        <MdCheck size={20} />
-                        <span>Copied to clipboard!</span>
+                        <button className="btn btn-secondary" onClick={handleCopyEmbedCode}>
+                            <MdCode size={20} />
+                            Copy Embed Code
+                        </button>
                     </div>
-                )}
 
-                {showPrivacyWarning && (
-                    <div className="privacy-warning" onClick={handleCancelCopy}>
-                        <div className="privacy-warning-content" onClick={(e) => e.stopPropagation()}>
-                            <div className="warning-header">
-                                <div className="warning-icon">
-                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                                        <line x1="12" y1="9" x2="12" y2="13" />
-                                        <line x1="12" y1="17" x2="12.01" y2="17" />
-                                    </svg>
+                    {showCopyFeedback && (
+                        <div className="alert alert-success copy-feedback mt-3 d-flex align-items-center" role="alert">
+                            <MdCheck size={20} />
+                            <span className="ms-2">Copied to clipboard!</span>
+                        </div>
+                    )}
+
+                    {showPrivacyWarning && (
+                        <div className="privacy-warning" onClick={handleCancelCopy}>
+                            <div className="privacy-warning-content" onClick={(e) => e.stopPropagation()}>
+                                <div className="warning-header">
+                                    <div className="warning-icon">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                            <line x1="12" y1="9" x2="12" y2="13" />
+                                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                                        </svg>
+                                    </div>
+                                    <h4>Privacy Notice</h4>
                                 </div>
-                                <h4>Privacy Notice</h4>
-                            </div>
-                            <div className="warning-body">
-                                <p>We don't save data to protect your privacy. Uploaded images (logo) won't be included in the share link.</p>
-                            </div>
-                            <div className="warning-actions">
-                                <button className="btn btn-secondary" onClick={handleCancelCopy}>Cancel</button>
-                                <button className="btn btn-primary" onClick={handleCopyAnyway}>Copy Anyway</button>
+                                <div className="warning-body">
+                                    <p>We don't save data to protect your privacy. Uploaded images (logo) won't be included in the share link.</p>
+                                </div>
+                                <div className="warning-actions d-flex gap-3 justify-content-end">
+                                    <button className="btn btn-secondary" onClick={handleCancelCopy}>Cancel</button>
+                                    <button className="btn btn-primary" onClick={handleCopyAnyway}>Copy Anyway</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                )}
+                    )}
+                </div>
             </div>
         </div>
     );

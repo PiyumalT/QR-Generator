@@ -1,11 +1,4 @@
-.qr-preview-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-lg);
-    width: 100%;
-}
-
+/* QRPreview - Keep only unique custom styles */
 .qr-preview-wrapper {
     position: relative;
     display: flex;
@@ -34,7 +27,6 @@
 
 .qr-canvas:hover {
     transform: scale(1.02);
-    box-shadow: var(--shadow-xl), var(--shadow-glow);
 }
 
 .qr-placeholder {
@@ -54,14 +46,6 @@
     font-size: var(--font-size-sm);
 }
 
-.qr-loading {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-md);
-    color: var(--color-text-secondary);
-}
-
 .qr-spinner {
     width: 40px;
     height: 40px;
@@ -75,22 +59,6 @@
     to {
         transform: rotate(360deg);
     }
-}
-
-.qr-warning {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: rgba(245, 158, 11, 0.1);
-    border: 1px solid rgba(245, 158, 11, 0.3);
-    border-radius: var(--radius-md);
-    color: var(--color-warning);
-    font-size: var(--font-size-sm);
-}
-
-.qr-warning svg {
-    flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
