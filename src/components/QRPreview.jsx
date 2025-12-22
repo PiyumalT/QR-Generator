@@ -15,6 +15,7 @@ const QRPreview = forwardRef(({
     logoImage,
     logoSize,
     logoPadding,
+    logoOpacity = 100,
     size = 400
 }, ref) => {
     const canvasRef = useRef(null);
@@ -143,13 +144,19 @@ const QRPreview = forwardRef(({
                         );
                     }
 
+                    // Apply opacity for logo
+                    ctx.globalAlpha = logoOpacity / 100;
+
                     // Draw logo
                     ctx.drawImage(img, x, y, logoSizePixels, logoSizePixels);
+
+                    // Reset opacity
+                    ctx.globalAlpha = 1.0;
                 };
                 img.src = logoImage;
             }
         }
-    }, [qrCanvas, logoImage, logoSize, logoPadding, size, bgColor, useGradient, gradientColor2, gradientDirection, fgColor]);
+    }, [qrCanvas, logoImage, logoSize, logoPadding, logoOpacity, size, bgColor, useGradient, gradientColor2, gradientDirection, fgColor]);
 
     return (
         <div className="qr-preview-container">

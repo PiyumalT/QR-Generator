@@ -28,6 +28,7 @@ function App() {
   const [logoImage, setLogoImage] = useState(null);
   const [logoSize, setLogoSize] = useState(20);
   const [logoPadding, setLogoPadding] = useState(10);
+  const [logoOpacity, setLogoOpacity] = useState(100);
 
   // Initialize from query parameters
   useEffect(() => {
@@ -85,7 +86,8 @@ function App() {
       cornerStyle,
       logoImage,
       logoSize,
-      logoPadding
+      logoPadding,
+      logoOpacity
     });
   };
 
@@ -103,7 +105,8 @@ function App() {
       cornerStyle,
       logoImage,
       logoSize,
-      logoPadding
+      logoPadding,
+      logoOpacity
     });
   };
 
@@ -120,7 +123,8 @@ function App() {
     cornerStyle,
     logoImage,
     logoSize,
-    logoPadding
+    logoPadding,
+    logoOpacity
   };
 
   if (embedMode) {
@@ -139,6 +143,7 @@ function App() {
           logoImage={logoImage}
           logoSize={logoSize}
           logoPadding={logoPadding}
+          logoOpacity={logoOpacity}
         />
       </div>
     );
@@ -221,6 +226,8 @@ function App() {
                     onLogoSizeChange={setLogoSize}
                     logoPadding={logoPadding}
                     onLogoPaddingChange={setLogoPadding}
+                    logoOpacity={logoOpacity}
+                    onLogoOpacityChange={setLogoOpacity}
                   />
                 </div>
               </div>
@@ -245,6 +252,7 @@ function App() {
                     logoImage={logoImage}
                     logoSize={logoSize}
                     logoPadding={logoPadding}
+                    logoOpacity={logoOpacity}
                   />
                 </div>
               </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './ImageUpload.css';
 
-const ImageUpload = ({ logoImage, onLogoChange, logoSize, onLogoSizeChange, logoPadding, onLogoPaddingChange }) => {
+const ImageUpload = ({ logoImage, onLogoChange, logoSize, onLogoSizeChange, logoPadding, onLogoPaddingChange, logoOpacity, onLogoOpacityChange }) => {
     const [dragActive, setDragActive] = useState(false);
 
     const handleFileChange = (e) => {
@@ -119,6 +119,21 @@ const ImageUpload = ({ logoImage, onLogoChange, logoSize, onLogoSizeChange, logo
                                 max="20"
                                 value={logoPadding}
                                 onChange={(e) => onLogoPaddingChange(parseInt(e.target.value))}
+                                className="slider"
+                            />
+                        </div>
+
+                        <div className="control-item">
+                            <label className="label" htmlFor="logo-opacity">
+                                Transparency: {logoOpacity}%
+                            </label>
+                            <input
+                                id="logo-opacity"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value={logoOpacity}
+                                onChange={(e) => onLogoOpacityChange(parseInt(e.target.value))}
                                 className="slider"
                             />
                         </div>
