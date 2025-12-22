@@ -115,45 +115,6 @@ Use iframe to embed the QR generator:
 </iframe>
 ```
 
-## 🏗️ Project Structure
-
-```
-src/
-├── components/          # React components
-│   ├── QRPreview.jsx   # QR code display with logo overlay
-│   ├── DataInput.jsx   # Text input with validation
-│   ├── ColorPicker.jsx # Color selection controls
-│   ├── StyleControls.jsx # Style customization
-│   ├── PresetSelector.jsx # Quick style presets
-│   ├── ImageUpload.jsx # Logo upload interface
-│   └── ExportPanel.jsx # Export and share controls
-├── utils/              # Utility functions
-│   ├── qrGenerator.js  # QR generation logic
-│   ├── queryParams.js  # URL parameter handling
-│   ├── exportUtils.js  # Export functionality
-│   └── presets.js      # Preset configurations
-├── App.jsx             # Main application component
-├── main.jsx            # Application entry point
-└── index.css           # Global styles and design system
-```
-
-## 🎨 Design System
-
-The application uses a comprehensive design system with:
-- CSS custom properties for colors, spacing, and typography
-- Consistent spacing scale (xs to 3xl)
-- Border radius tokens for rounded corners
-- Shadow system for depth
-- Smooth transition timing
-- Dark theme with vibrant accent colors
-
-## 🔧 Technologies
-
-- **React** (19.2.0) - UI framework
-- **Vite** (7.2.4) - Build tool and dev server
-- **QRCode** (1.5.4) - QR code generation library
-- **File-saver** (2.0.5) - File download utility
-- **Vanilla CSS** - Styling with CSS custom properties
 
 ## 📦 Building for Production
 
