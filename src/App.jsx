@@ -270,7 +270,7 @@ function App() {
 
       <footer className="app-footer">
         <div className="container">
-          <p>Built with React • 100% Client-Side • No Data Stored</p>
+          <p>QR GENIUS - No Rights Reserved ;-)</p>
         </div>
       </footer>
     </div>
