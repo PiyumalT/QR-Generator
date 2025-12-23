@@ -270,7 +270,10 @@ function App() {
 
       <footer className="app-footer">
         <div className="container">
-          <p>QR GENIUS - No Rights Reserved ;-)</p>
+          <p>© {new Date().getFullYear()} QR GENIUS. All rights reserved. developed by 
+            <a href="https://github.com/PiyumalT" target="_blank" rel="noopener noreferrer"> PiyumalT</a>.
+          </p>
+
         </div>
       </footer>
     </div>
